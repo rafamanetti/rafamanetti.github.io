@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafael Manetti · Portfólio de Dados e BI</title>
+<meta name="description" content="Casos de dados e BI: painel de performance comercial, redução de custo no BigQuery e análise do Bitcoin 2014–2024.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0b);--ink:light-dark(#0b0c0b,#f2f5f3);--mute:light-dark(#4a4f4c,#a9b3ad);--mint:light-dark(#b8f5d0,#123a28);--mintink:light-dark(#0b0c0b,#b8f5d0);--line:light-dark(#d9dedb,#2a302c);--card:light-dark(#f4f7f5,#151816);--acc:light-dark(#0a7a46,#7ef0b0);--grid:light-dark(#e7ebe9,#232825);--neg:light-dark(#c0392b,#ff8a7a);--code:light-dark(#f4f7f5,#121513)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.6vw,60px);text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);text-wrap:balance}
+h3{font-size:20px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:inherit}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:var(--mint);color:var(--mintink);border-bottom:1px solid color-mix(in srgb,var(--mintink) 15%,transparent)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:12px max(5vw,16px)}
+nav .who{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;margin-right:auto;text-decoration:none}
+nav a{text-decoration:none;font-size:14px}
+nav a:hover{text-decoration:underline}
+.switch{display:flex;border:1px solid currentColor;border-radius:999px;overflow:hidden}
+.switch a{padding:7px 14px;font-weight:600;font-size:13px}
+.switch a[aria-current]{background:var(--mintink);color:var(--mint)}
+.hero{background:var(--mint);color:var(--mintink)}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:64ch;margin-top:16px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:16px;margin-top:32px}
+.cases a{display:block;text-decoration:none;border:2px solid var(--mintink);border-radius:14px;padding:18px 20px;transition:background .15s}
+.cases a:hover{background:color-mix(in srgb,var(--mintink) 8%,transparent)}
+.cases small{display:block;font-weight:600;font-size:13px;opacity:.75;margin-bottom:6px}
+.cases b{font-family:"Space Grotesk",Inter,sans-serif;font-size:21px;display:block;line-height:1.15}
+.cases span{display:block;font-size:14px;margin-top:8px;opacity:.85}
+.note{font-size:13px;color:var(--mute)}
+.case{border-top:1px solid var(--line)}
+.tag{font-size:14px;color:var(--acc);font-weight:600;margin-bottom:8px}
+.case h2{margin-bottom:14px}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-bottom:28px}
+.lbl{font-weight:600;margin:0 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2vw,24px)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:18px}
+.filters label{display:flex;flex-direction:column;font-size:12px;font-weight:600;color:var(--mute);gap:4px}
+select,input[type=number]{font:500 14px Inter;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:38px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{font:500 13px Inter;border:0;background:none;color:var(--ink);padding:8px 12px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi span{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
+.kpi .num{font-size:clamp(24px,2.6vw,30px);font-weight:700;margin-top:4px}
+.kpi small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.card h3{font-size:16px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0;margin-bottom:2px}
+.card .sub{font-size:12.5px;color:var(--mute);margin-bottom:10px}
+.chart{width:100%;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:12px Inter;fill:var(--mute)}
+.tip{position:fixed;pointer-events:none;z-index:50;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45;padding:8px 10px;border-radius:8px;max-width:260px;opacity:0;transition:opacity .08s;box-shadow:0 4px 18px rgb(0 0 0/.18)}
+.tip b{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--mute);font-weight:600}
+td.pos{color:var(--acc)}td.neg{color:var(--neg)}
+.tablewrap{overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--mute);margin-top:8px}
+.ramp{display:inline-block;width:120px;height:10px;border-radius:5px;vertical-align:middle}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;padding:6px 0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;margin:10px 0 0}
+code .k{color:var(--acc);font-weight:600}code .c{color:var(--mute);font-style:italic}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:14px;margin-top:20px}
+.step{border-left:3px solid var(--acc);padding:2px 0 2px 14px}
+.step b{display:block;margin-bottom:4px}
+.step p{font-size:14.5px;color:var(--mute);margin:0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.calc .inputs{display:grid;gap:12px}
+.calc label{font-size:13px;font-weight:600;display:grid;gap:4px}
+.calc input[type=range]{width:100%;accent-color:var(--acc)}
+.calc output{font-weight:600;color:var(--acc)}
+.compare{display:grid;gap:10px}
+.bar{height:34px;border-radius:0 6px 6px 0;background:var(--mute);opacity:.45;transition:width .25s}
+.bar.after{background:var(--acc);opacity:1}
+.big{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(30px,4vw,44px);font-weight:700}
+.toggle{float:right}
+footer{background:var(--mint);color:var(--mintink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+.cta{display:inline-block;background:var(--mintink);color:var(--mint);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;min-height:44px;margin:6px 8px 0 0}
+@media(max-width:860px){.intro,.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}.toggle{float:none;margin:8px 0 4px;width:max-content}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="who" href="../">Rafael Manetti</a>
+<span class="links" style="display:flex;gap:16px;flex-wrap:wrap"><a href="#comercial">Comercial</a><a href="#bigquery">BigQuery</a><a href="#bitcoin">Bitcoin</a><a href="#contato">Contato</a></span>
+<div class="switch" role="group" aria-label="Portfólios"><a href="../">Automação e IA</a><a href="./" aria-current="page">Dados e BI</a></div>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+<h1>Dados e BI: do banco de dados à decisão</h1>
+<p class="lead">Modelo os dados, escrevo o SQL, monto o painel e explico o que ele está dizendo. Abaixo estão três casos com painéis interativos: você pode filtrar, passar o mouse e ver os números por trás de cada gráfico.</p>
+<div class="cases">
+<a href="#comercial"><small>Caso 1 · SQL, modelagem e painel</small><b>Performance comercial de um call center</b><span>Funil, assertividade por lista e horário e ranking de listas.</span></a>
+<a href="#bigquery"><small>Caso 2 · Engenharia de dados</small><b>Menos custo no BigQuery</b><span>Partição, cluster e tabelas incrementais no lugar de views pesadas.</span></a>
+<a href="#bitcoin"><small>Caso 3 · Python e análise</small><b>Bitcoin de 2014 a 2024</b><span>Preço, quedas desde o topo e retorno mês a mês com dados reais.</span></a>
+</div>
+</div></header>
+
+<main>
+<!-- ============ CASO 1 ============ -->
+<section class="case band" id="comercial"><div class="wrap">
+<div class="tag">Caso 1 · Dados fictícios gerados para demonstração</div>
+<h2>Performance comercial de um call center</h2>
+<div class="intro">
+<div>
+<p class="lbl">O problema</p>
+<p>Uma operação de vendas por telefone liga para várias listas de contatos ao longo do dia. Os gestores precisam saber quais listas e horários realmente geram reuniões para decidir onde concentrar as discagens.</p>
+<p class="lbl">O que construí</p>
+<p>Um modelo com uma tabela fato de ligações e dimensões de lista, estado, hora e semana. Em cima dele, um painel com o funil, a assertividade por lista e horário e um ranking que aponta a melhor faixa de horário de cada lista. É o tipo de análise que uso no dia a dia, aqui com <b>dados fictícios</b>.</p>
+</div>
+<div>
+<p class="lbl">Métricas</p>
+<ul>
+<li><b>Taxa de atendimento:</b> atendidas ÷ discagens</li>
+<li><b>Contato certo:</b> falou com o decisor ÷ atendidas</li>
+<li><b>Assertividade:</b> reuniões por 100 discagens</li>
+</ul>
+<div class="chips"><span>SQL</span><span>Modelagem estrela</span><span>Power BI / DAX</span><span>JavaScript</span></div>
+</div>
+</div>
+
+<div class="panel" id="ccPanel">
+<div class="filters">
+<label>Período<span class="seg" id="ccWeeks"><button data-v="4">4 semanas</button><button data-v="8">8 semanas</button><button data-v="13" aria-pressed="true">13 semanas</button></span></label>
+<label for="ccList">Lista<select id="ccList"></select></label>
+<label for="ccUf">Estado<select id="ccUf"></select></label>
+</div>
+<div class="kpis" id="ccKpis"></div>
+<div class="grid2">
+<div class="card"><h3>Funil</h3><div class="sub">Do total discado até a reunião marcada</div><div class="chart" id="ccFunnel"></div></div>
+<div class="card"><h3>Reuniões por semana</h3><div class="sub">Volume semanal no recorte filtrado</div><div class="chart" id="ccWeekly"></div></div>
+<div class="card" style="grid-column:1/-1"><h3>Assertividade por lista e horário <span class="seg toggle" id="ccHeatMetric"><button data-v="mtg" aria-pressed="true">Reuniões / 100</button><button data-v="ans">Atendimento</button></span></h3><div class="sub">Cada célula é uma lista em uma hora do dia. Quanto mais intensa a cor, melhor.</div><div class="chart" id="ccHeat"></div><div class="legend" id="ccHeatLegend"></div></div>
+<div class="card"><h3>Assertividade por estado</h3><div class="sub">Reuniões por 100 discagens</div><div class="chart" id="ccUfChart"></div></div>
+<div class="card"><h3>Ranking de listas</h3><div class="sub">Melhor faixa de 2 horas para cada lista</div><div class="tablewrap" id="ccRank"></div></div>
+</div>
+</div>
+
+<details><summary>Ver o modelo de dados e o SQL</summary>
+<pre><code><span class="c">-- Modelo estrela: fato_ligacoes (uma linha por ligação) + dimensões</span>
+<span class="k">CREATE TABLE</span> fato_ligacoes (
+  id_ligacao     BIGINT,
+  data_hora      TIMESTAMP,
+  id_lista       INT,      <span class="c">-- dim_lista (segmento, produto)</span>
+  uf             CHAR(2),  <span class="c">-- dim_estado</span>
+  id_vendedor    INT,      <span class="c">-- dim_vendedor</span>
+  atendida       BOOLEAN,
+  contato_certo  BOOLEAN,
+  reuniao        BOOLEAN,
+  duracao_seg    INT
+);
+
+<span class="c">-- Assertividade por lista e hora, base do mapa de calor e do ranking</span>
+<span class="k">SELECT</span>
+  l.nome_lista,
+  <span class="k">EXTRACT</span>(HOUR <span class="k">FROM</span> f.data_hora)                        <span class="k">AS</span> hora,
+  <span class="k">COUNT</span>(*)                                               <span class="k">AS</span> discagens,
+  <span class="k">SUM</span>(<span class="k">CASE WHEN</span> f.atendida <span class="k">THEN</span> 1 <span class="k">ELSE</span> 0 <span class="k">END</span>)               <span class="k">AS</span> atendidas,
+  <span class="k">SUM</span>(<span class="k">CASE WHEN</span> f.reuniao  <span class="k">THEN</span> 1 <span class="k">ELSE</span> 0 <span class="k">END</span>)               <span class="k">AS</span> reunioes,
+  <span class="k">ROUND</span>(100.0 * <span class="k">SUM</span>(<span class="k">CASE WHEN</span> f.reuniao <span class="k">THEN</span> 1 <span class="k">ELSE</span> 0 <span class="k">END</span>)
+        / <span class="k">NULLIF</span>(<span class="k">COUNT</span>(*), 0), 2)                         <span class="k">AS</span> reunioes_por_100
+<span class="k">FROM</span> fato_ligacoes f
+<span class="k">JOIN</span> dim_lista l <span class="k">ON</span> l.id_lista = f.id_lista
+<span class="k">WHERE</span> f.data_hora >= <span class="k">DATE_SUB</span>(<span class="k">CURRENT_DATE</span>(), <span class="k">INTERVAL</span> 13 WEEK)
+<span class="k">GROUP BY</span> 1, 2
+<span class="k">ORDER BY</span> 1, 2;</code></pre>
+<pre><code><span class="c">// Mesmas métricas como medidas DAX no Power BI</span>
+Discagens        = <span class="k">COUNTROWS</span>( fato_ligacoes )
+Taxa Atendimento = <span class="k">DIVIDE</span>( <span class="k">CALCULATE</span>( [Discagens], fato_ligacoes[atendida] = <span class="k">TRUE</span>() ), [Discagens] )
+Reunioes         = <span class="k">CALCULATE</span>( [Discagens], fato_ligacoes[reuniao] = <span class="k">TRUE</span>() )
+Reunioes por 100 = <span class="k">DIVIDE</span>( [Reunioes], [Discagens] ) * 100</code></pre>
+</details>
+</div></section>
+
+<!-- ============ CASO 2 ============ -->
+<section class="case band" id="bigquery"><div class="wrap">
+<div class="tag">Caso 2 · Experiência real na NC7, sem dados da empresa</div>
+<h2>Menos custo e mais velocidade no BigQuery</h2>
+<div class="intro">
+<div>
+<p class="lbl">O problema</p>
+<p>No BigQuery, o custo das consultas é proporcional aos dados lidos. Relatórios diários e mensais eram montados em cima de views que liam a tabela inteira de pedidos a cada execução, mesmo quando só precisavam dos últimos dias e de poucas colunas.</p>
+<p class="lbl">O que fiz</p>
+<p>Encontrei as consultas mais caras no histórico de jobs, reescrevi as views para ler só o necessário e troquei recálculos completos por tabelas atualizadas de forma incremental. Os relatórios passaram a ler bem menos dados e a rodar mais rápido.</p>
+</div>
+<div>
+<p class="lbl">Técnicas</p>
+<ul>
+<li>Particionamento por data e clustering</li>
+<li>Seleção só das colunas usadas, sem <code>SELECT *</code></li>
+<li>Filtro de partição obrigatório</li>
+<li>Tabelas incrementais com consulta agendada</li>
+</ul>
+<div class="chips"><span>BigQuery</span><span>SQL</span><span>MySQL</span><span>Excel</span></div>
+</div>
+</div>
+
+<div class="how">
+<div class="step"><b>1. Medir</b><p>Consultar o histórico de jobs para listar as consultas que mais leem dados e com que frequência rodam.</p></div>
+<div class="step"><b>2. Particionar</b><p>Tabela particionada por data e agrupada pelas colunas mais filtradas, para o BigQuery pular o que não interessa.</p></div>
+<div class="step"><b>3. Ler menos</b><p>Views reescritas com só as colunas usadas e filtro de período, em vez de varrer o histórico inteiro.</p></div>
+<div class="step"><b>4. Não recalcular</b><p>Resultado diário gravado numa tabela, atualizada só com os dados novos.</p></div>
+</div>
+
+<div class="grid2" style="margin-top:20px">
+<div><p class="lbl">Antes: a view lia tudo, toda vez</p>
+<pre><code><span class="k">CREATE OR REPLACE VIEW</span> rel.pedidos_diario <span class="k">AS</span>
+<span class="k">SELECT</span> *
+<span class="k">FROM</span> loja.pedidos
+<span class="k">WHERE</span> <span class="k">DATE</span>(criado_em) >= <span class="k">DATE_SUB</span>(<span class="k">CURRENT_DATE</span>(), <span class="k">INTERVAL</span> 30 DAY);
+<span class="c">-- tabela sem partição: o filtro não evita a leitura completa</span></code></pre></div>
+<div><p class="lbl">Depois: partição, colunas certas e carga incremental</p>
+<pre><code><span class="k">CREATE TABLE</span> loja.pedidos_p
+<span class="k">PARTITION BY DATE</span>(criado_em)
+<span class="k">CLUSTER BY</span> status, canal
+<span class="k">OPTIONS</span>(require_partition_filter = <span class="k">TRUE</span>)
+<span class="k">AS SELECT</span> * <span class="k">FROM</span> loja.pedidos;
+
+<span class="c">-- consulta agendada: grava só o dia anterior</span>
+<span class="k">INSERT INTO</span> rel.pedidos_resumo_diario
+<span class="k">SELECT DATE</span>(criado_em) <span class="k">AS</span> dia, status, canal,
+       <span class="k">COUNT</span>(*) <span class="k">AS</span> pedidos, <span class="k">SUM</span>(valor) <span class="k">AS</span> receita
+<span class="k">FROM</span> loja.pedidos_p
+<span class="k">WHERE DATE</span>(criado_em) = <span class="k">DATE_SUB</span>(<span class="k">CURRENT_DATE</span>(), <span class="k">INTERVAL</span> 1 DAY)
+<span class="k">GROUP BY</span> 1, 2, 3;</code></pre></div>
+</div>
+
+<div class="panel" style="margin-top:22px">
+<h3 style="margin-bottom:4px">Simulador: quanto dado cada abordagem lê por mês</h3>
+<p class="note">Ajuste os valores para ver a diferença. É uma estimativa simples e transparente: <b>antes</b> = tamanho da tabela × execuções; <b>depois</b> = tamanho × (dias lidos ÷ dias de histórico) × fração de colunas × execuções.</p>
+<div class="calc">
+<div class="inputs">
+<label>Tamanho da tabela: <output id="oSize"></output><input type="range" id="iSize" min="10" max="2000" step="10" value="300"></label>
+<label>Histórico guardado: <output id="oHist"></output><input type="range" id="iHist" min="3" max="60" step="1" value="24"></label>
+<label>Dias lidos por relatório: <output id="oDays"></output><input type="range" id="iDays" min="1" max="90" step="1" value="30"></label>
+<label>Colunas usadas: <output id="oCols"></output><input type="range" id="iCols" min="5" max="100" step="5" value="30"></label>
+<label>Execuções por dia: <output id="oRuns"></output><input type="range" id="iRuns" min="1" max="48" step="1" value="6"></label>
+</div>
+<div class="compare" aria-live="polite">
+<div><div class="note">Antes: lê a tabela inteira</div><div class="bar" id="bBefore"></div><b id="tBefore"></b></div>
+<div><div class="note">Depois: partição + colunas certas</div><div class="bar after" id="bAfter"></div><b id="tAfter"></b></div>
+<div><span class="note">Redução de dados lidos</span><div class="big" id="tCut"></div></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ============ CASO 3 ============ -->
+<section class="case band" id="bitcoin"><div class="wrap">
+<div class="tag">Caso 3 · Dados reais de mercado (BTC-USD, diário)</div>
+<h2>Bitcoin de 2014 a 2024</h2>
+<div class="intro">
+<div>
+<p class="lbl">O projeto</p>
+<p>Um script em Python com Pandas lê o histórico diário do BTC-USD, trata datas e valores nulos, calcula as variações e separa os dados por ano, com log de cada etapa. Os arquivos alimentam um painel no Power BI com medidas DAX. Aqui, o mesmo conjunto de dados ganhou uma versão interativa.</p>
+<p class="lbl">O que mais aprendi</p>
+<p>Formatos regionais dão trabalho: CSV em formato americano entrando num Power BI em português pede cuidado com decimais, percentuais e tipos de coluna.</p>
+</div>
+<div>
+<p class="lbl">Fonte e código</p>
+<ul><li>Histórico diário de abertura, máxima, mínima, fechamento e volume</li><li><a href="https://github.com/rafamanetti/BTC-HISTORY">Repositório no GitHub</a> com o script e o arquivo .pbix</li></ul>
+<div class="chips"><span>Python</span><span>Pandas</span><span>Logging</span><span>Power BI</span><span>DAX</span><span>Power Query</span></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="kpis" id="btcKpis"></div>
+<div class="grid2">
+<div class="card" style="grid-column:1/-1"><h3>Preço de fechamento semanal (US$) <span class="seg toggle" id="btcScale"><button data-v="log" aria-pressed="true">Logarítmica</button><button data-v="lin">Linear</button></span></h3><div class="sub">Linhas tracejadas marcam os halvings, quando a recompensa por bloco cai pela metade.</div><div class="chart" id="btcPrice"></div></div>
+<div class="card" style="grid-column:1/-1"><h3>Queda desde o topo anterior (%)</h3><div class="sub">Quanto o preço estava abaixo do maior fechamento já registrado até aquela semana</div><div class="chart" id="btcDD"></div></div>
+<div class="card" style="grid-column:1/-1"><h3>Retorno mês a mês (%)</h3><div class="sub">Azul é alta, vermelho é queda. Meses incompletos no começo e no fim da série estão marcados com *.</div><div class="chart" id="btcHeat"></div><div class="legend"><span>Queda</span><span class="ramp" id="divRamp"></span><span>Alta</span></div></div>
+<div class="card" style="grid-column:1/-1"><h3>Resumo por ano</h3><div class="sub">2014 começa em 17/09 e 2024 termina em 21/04</div><div class="tablewrap" id="btcYears"></div></div>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer class="band" id="contato"><div class="wrap">
+<div><h2>Vamos conversar?</h2><p style="margin-top:12px">manettirafa@gmail.com · São Paulo, Brasil</p></div>
+<div><a class="cta" href="../">Portfólio de Automação e IA</a><a class="cta" href="https://www.linkedin.com/in/rafael-manetti-470532134/">LinkedIn</a><a class="cta" href="https://github.com/rafamanetti">GitHub</a></div>
+</div></footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const fmt=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=n=>'US$ '+fmt(n,n<1000?2:0);
+const pct=(n,d=1)=>fmt(n,d)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tip=$('#tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=e.clientX+14,y=e.clientY+14;const r=tip.getBoundingClientRect();tip.style.left=Math.min(x,innerWidth-r.width-8)+'px';tip.style.top=(y+r.height>innerHeight?e.clientY-r.height-10:y)+'px'}
+function hideTip(){tip.style.opacity=0}
+function segs(id,cb){const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)});return()=>el.querySelector('[aria-pressed=true]').dataset.v}
+function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+function seqColor(t){t=Math.max(0,Math.min(1,t));const L=dark()?['#16261e','#2f6e4d','#7ef0b0']:['#e4f5ec','#4fb383','#08502d'];return t<.5?mix(L[0],L[1],t*2):mix(L[1],L[2],(t-.5)*2)}
+function divColor(v,m){const t=Math.max(-1,Math.min(1,v/m));const mid=dark()?'#383838':'#efefef';return t>=0?mix(mid,dark()?'#338ced':'#257de0',t):mix(mid,dark()?'#eb6263':'#ec4647',-t)}
+
+// ---------- Caso 1: geração determinística dos dados fictícios ----------
+function rngF(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rngF(42);
+const gauss=()=>{let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const pois=l=>Math.max(0,Math.round(l+Math.sqrt(l)*gauss()));
+const binom=(n,p)=>{if(n<30){let k=0;for(let i=0;i<n;i++)if(R()<p)k++;return k}return Math.max(0,Math.min(n,Math.round(n*p+Math.sqrt(n*p*(1-p))*gauss())))};
+const LISTS=['Saúde PME','Saúde Adesão','Odonto PME','Vida em Grupo','Reativação','Indicações'];
+const UFS=['SP','RJ','MG','PR','RS','BA'];
+const HOURS=[8,9,10,11,12,13,14,15,16,17];
+const WEEKS=13;
+const lShare=[.30,.18,.16,.14,.14,.08],uShare=[.38,.17,.15,.11,.10,.09],hShare=[.07,.11,.12,.11,.08,.08,.11,.12,.11,.09];
+const ansL=[.30,.26,.29,.24,.20,.42],cpcL=[.52,.47,.55,.50,.44,.70],mtgL=[.09,.075,.06,.07,.05,.16];
+const ansU=[1,.93,1.04,1.08,1.05,.90],mtgU=[1,.95,1.05,1.12,1.08,.88];
+const ansH=[.80,.98,1.12,1.05,.78,.84,1.06,1.15,1.08,.92];
+const INT=[[1.05,1.15,1.18,1.08,.85,.85,.95,.98,.92,.88],[.85,.90,.95,1,.95,1,1.08,1.12,1.15,1.10],[1.10,1.12,1.08,1,.88,.90,1.02,1,.95,.90],[.90,.95,1,1.02,.95,.98,1.10,1.12,1.05,.98],[.85,.88,.92,.95,.95,1,1.02,1.08,1.15,1.22],[1,1.05,1.08,1.05,.95,.98,1.02,1.02,.98,.95]];
+const CUBE=[];
+for(let w=0;w<WEEKS;w++){const tot=(10500+(12800-10500)*w/(WEEKS-1))*(1+.04*gauss());
+ for(let h=0;h<10;h++)for(let l=0;l<6;l++)for(let u=0;u<6;u++){const d=pois(tot*hShare[h]*lShare[l]*uShare[u]);if(!d)continue;
+  const a=binom(d,Math.min(.85,ansL[l]*ansU[u]*ansH[h]*INT[l][h]));const c=binom(a,cpcL[l]);
+  const m=binom(c,Math.min(.6,mtgL[l]*mtgU[u]*(.85+.3*(INT[l][h]-.85))*(1+.012*w)));CUBE.push([w,h,l,u,d,a,c,m])}}
+
+const ccList=$('#ccList'),ccUf=$('#ccUf');
+ccList.innerHTML='<option value="-1">Todas</option>'+LISTS.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+ccUf.innerHTML='<option value="-1">Todos</option>'+UFS.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+let ccW=13,heatMetric='mtg';
+segs('#ccWeeks',v=>{ccW=+v;ccRender()});
+segs('#ccHeatMetric',v=>{heatMetric=v;ccRender()});
+ccList.onchange=ccUf.onchange=()=>ccRender();
+const sum4=()=>[0,0,0,0];
+function ccRender(){
+ const L=+ccList.value,U=+ccUf.value,w0=WEEKS-ccW,pw0=w0-ccW;
+ const rows=CUBE.filter(r=>r[0]>=w0&&(L<0||r[2]===L)&&(U<0||r[3]===U));
+ const prev=pw0>=0?CUBE.filter(r=>r[0]>=pw0&&r[0]<w0&&(L<0||r[2]===L)&&(U<0||r[3]===U)):null;
+ const tot=rows.reduce((t,r)=>{for(let i=0;i<4;i++)t[i]+=r[4+i];return t},sum4());
+ const ptot=prev?prev.reduce((t,r)=>{for(let i=0;i<4;i++)t[i]+=r[4+i];return t},sum4()):null;
+ const delta=(a,b)=>{if(!b)return'';const d=(a/b-1)*100;return`<small>${d>=0?'▲':'▼'} ${fmt(Math.abs(d),1)}% vs ${ccW} semanas anteriores</small>`};
+ const rate=(t)=>t[0]?t[3]/t[0]*100:0;
+ $('#ccKpis').innerHTML=[
+  ['Discagens',fmt(tot[0]),delta(tot[0],ptot&&ptot[0])],
+  ['Taxa de atendimento',pct(tot[1]/tot[0]*100),'<small>atendidas ÷ discagens</small>'],
+  ['Contato certo',pct(tot[2]/tot[1]*100),'<small>decisor ÷ atendidas</small>'],
+  ['Reuniões',fmt(tot[3]),delta(tot[3],ptot&&ptot[3])],
+  ['Reuniões / 100 disc.',fmt(rate(tot),2),ptot?`<small>${ccW} sem. antes: ${fmt(rate(ptot),2)}</small>`:'<small>assertividade</small>']
+ ].map(([a,b,c])=>`<div class="kpi"><span>${a}</span><div class="num">${b}</div>${c}</div>`).join('');
+ funnel(tot);weekly(rows,w0);heat(CUBE.filter(r=>r[0]>=w0&&(U<0||r[3]===U)),L);ufBars(CUBE.filter(r=>r[0]>=w0&&(L<0||r[2]===L)),U);rank(CUBE.filter(r=>r[0]>=w0&&(U<0||r[3]===U)),L);
+}
+function cw0(id){return Math.max(320,$(id).clientWidth||600)}
+function svgEl(w,h){return`<svg viewBox="0 0 ${w} ${h}" role="img">`}
+function funnel(t){
+ const names=['Discagens','Atendidas','Contato certo','Reuniões'],W=cw0('#ccFunnel'),rowH=46,H=rowH*4,lab=120;
+ let s=svgEl(W,H);
+ names.forEach((n,i)=>{const w=Math.max(3,(W-lab-90)*t[i]/t[0]);const y=i*rowH+8;const conv=i?`${pct(t[i]/t[i-1]*100)} da etapa anterior`:'';
+  s+=`<text x="0" y="${y+20}" style="fill:var(--ink);font-weight:600">${n}</text><rect class="hit" data-i="${i}" x="${lab}" y="${y}" width="${w}" height="30" rx="4" fill="${seqColor(.35+i*.2)}"/><text x="${lab+w+8}" y="${y+20}" style="fill:var(--ink)">${fmt(t[i])}</text>${i?`<text x="0" y="${y+36}" font-size="11">${conv}</text>`:''}`});
+ s+='</svg>';const el=$('#ccFunnel');el.innerHTML=s;
+ el.querySelectorAll('.hit').forEach(r=>{const i=+r.dataset.i;r.onmousemove=e=>showTip(e,`<b>${names[i]}</b><br>${fmt(t[i])}<br>${pct(t[i]/t[0]*100)} das discagens`);r.onmouseleave=hideTip});
+}
+function lineChart(el,pts,{h=220,yFmt=v=>fmt(v),xLab,tipF,log=false,area=false,marks=[],yMin}){
+ const W=Math.max(320,el.clientWidth||640),H=h,pl=58,pr=12,pt=12,pb=28,iw=W-pl-pr,ih=H-pt-pb;
+ const ys=pts.map(p=>p.y);let lo=yMin!==undefined?yMin:Math.min(...ys),hi=Math.max(...ys);
+ if(!log&&yMin===undefined){lo=Math.min(0,lo)}
+ const tf=v=>log?Math.log10(v):v;const tlo=tf(log?lo:lo),thi=tf(hi);
+ const X=i=>pl+iw*i/(pts.length-1),Y=v=>pt+ih-(tf(v)-tlo)/(thi-tlo||1)*ih;
+ let ticks=[];if(log){for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++){[1,3].forEach(m=>{const v=m*10**e;if(v>=lo*.98&&v<=hi*1.02)ticks.push(v)})}}else{const step=niceStep((hi-lo)/4);for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)ticks.push(v)}
+ let s=svgEl(W,H);
+ ticks.forEach(v=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${yFmt(v)}</text>`});
+ marks.forEach(m=>{const i=pts.findIndex(p=>p.x>=m.x);if(i<0)return;s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${pt}" y2="${pt+ih}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${X(i)+5}" y="${pt+12}" font-size="11">${W<600?m.label.replace('Halving ',''):m.label}</text>`});
+ const d=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.y).toFixed(1)}`).join('');
+ if(area)s+=`<path d="${d}L${X(pts.length-1)},${Y(0)}L${X(0)},${Y(0)}Z" fill="var(--neg)" opacity=".18"/>`;
+ s+=`<path d="${d}" fill="none" stroke="${area?'var(--neg)':'var(--acc)'}" stroke-width="2" stroke-linejoin="round"/>`;
+ if(xLab)xLab.filter((_,k)=>W>=600||k%2===0).forEach(([i,t])=>{s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${t}</text>`});
+ s+=`<line class="cx" x1="0" x2="0" y1="${pt}" y2="${pt+ih}" stroke="var(--ink)" opacity="0"/><circle class="cd" r="5" fill="${area?'var(--neg)':'var(--acc)'}" stroke="var(--bg)" stroke-width="2" opacity="0"/><rect class="ov" x="${pl}" y="${pt}" width="${iw}" height="${ih}" fill="transparent"/></svg>`;
+ el.innerHTML=s;const svg=el.querySelector('svg'),cx=svg.querySelector('.cx'),cd=svg.querySelector('.cd'),ov=svg.querySelector('.ov');
+ ov.onmousemove=e=>{const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(pts.length-1,Math.round((x-pl)/iw*(pts.length-1))));cx.setAttribute('x1',X(i));cx.setAttribute('x2',X(i));cx.setAttribute('opacity',.3);cd.setAttribute('cx',X(i));cd.setAttribute('cy',Y(pts[i].y));cd.setAttribute('opacity',1);showTip(e,tipF(pts[i],i))};
+ ov.onmouseleave=()=>{cx.setAttribute('opacity',0);cd.setAttribute('opacity',0);hideTip()};
+}
+function niceStep(r){const p=10**Math.floor(Math.log10(r||1));const n=r/p;return(n<=1.5?1:n<=3?2:n<=7?5:10)*p}
+function weekly(rows,w0){
+ const pts=[];for(let w=w0;w<WEEKS;w++){const rr=rows.filter(r=>r[0]===w);const m=rr.reduce((s,r)=>s+r[7],0),d=rr.reduce((s,r)=>s+r[4],0);pts.push({x:w,y:m,d})}
+ lineChart($('#ccWeekly'),pts,{xLab:pts.map((p,i)=>[i,'S'+(p.x+1)]).filter((_,i)=>pts.length<=8||i%2===0),tipF:p=>`<b>Semana ${p.x+1}</b><br>${fmt(p.y)} reuniões<br>${fmt(p.d)} discagens`});
+}
+function heat(rows,L){
+ const W=cw0('#ccHeat'),lab=104,top=20,ch=30,cw=(W-lab)/10,H=top+ch*6+4;
+ const g=LISTS.map(()=>HOURS.map(()=>[0,0,0,0]));rows.forEach(r=>{const c=g[r[2]][r[1]];for(let i=0;i<4;i++)c[i]+=r[4+i]});
+ const val=c=>heatMetric==='mtg'?(c[0]?c[3]/c[0]*100:0):(c[0]?c[1]/c[0]*100:0);
+ const all=g.flat().map(val);const lo=Math.min(...all),hi=Math.max(...all);
+ let s=svgEl(W,H);
+ HOURS.forEach((h,j)=>{s+=`<text x="${lab+j*cw+cw/2}" y="13" text-anchor="middle">${h}h</text>`});
+ g.forEach((row,i)=>{s+=`<text x="${lab-8}" y="${top+i*ch+19}" text-anchor="end" style="fill:var(--ink);${L===i?'font-weight:700':''}">${LISTS[i]}</text>`;
+  row.forEach((c,j)=>{const v=val(c);s+=`<rect class="hc" data-i="${i}" data-j="${j}" x="${lab+j*cw+1}" y="${top+i*ch+1}" width="${cw-2}" height="${ch-2}" rx="4" fill="${seqColor(Math.sqrt((v-lo)/(hi-lo||1)))}" ${L>=0&&L!==i?'opacity=".35"':''}/>`})});
+ s+='</svg>';const el=$('#ccHeat');el.innerHTML=s;
+ el.querySelectorAll('.hc').forEach(r=>{const c=g[+r.dataset.i][+r.dataset.j];r.onmousemove=e=>showTip(e,`<b>${LISTS[+r.dataset.i]} · ${HOURS[+r.dataset.j]}h</b><br>${fmt(c[0])} discagens<br>Atendimento: ${pct(c[1]/c[0]*100)}<br>Reuniões: ${fmt(c[3])} (${fmt(c[3]/c[0]*100,2)} por 100)`);r.onmouseleave=hideTip});
+ $('#ccHeatLegend').innerHTML=`<span>${heatMetric==='mtg'?fmt(lo,1):pct(lo,0)}</span><span class="ramp" style="background:linear-gradient(90deg,${[0,.25,.5,.75,1].map(t=>seqColor(Math.sqrt(t))).join(',')})"></span><span>${heatMetric==='mtg'?fmt(hi,1)+' reuniões por 100 discagens':pct(hi,0)+' de atendimento'}</span>`;
+}
+function ufBars(rows,U){
+ const agg=UFS.map((n,i)=>{const rr=rows.filter(r=>r[3]===i);const d=rr.reduce((s,r)=>s+r[4],0),m=rr.reduce((s,r)=>s+r[7],0);return{n,i,d,m,v:d?m/d*100:0}}).sort((a,b)=>b.v-a.v);
+ const W=cw0('#ccUfChart'),rowH=34,lab=40,H=rowH*agg.length,max=Math.max(...agg.map(a=>a.v));
+ let s=svgEl(W,H);
+ agg.forEach((a,k)=>{const w=(W-lab-60)*a.v/max,y=k*rowH+4;s+=`<text x="0" y="${y+17}" style="fill:var(--ink);font-weight:600">${a.n}</text><rect class="ub" data-k="${k}" x="${lab}" y="${y}" width="${w}" height="24" rx="4" fill="var(--acc)" ${U>=0&&U!==a.i?'opacity=".35"':''}/><text x="${lab+w+8}" y="${y+17}" style="fill:var(--ink)">${fmt(a.v,2)}</text>`});
+ s+='</svg>';const el=$('#ccUfChart');el.innerHTML=s;
+ el.querySelectorAll('.ub').forEach(r=>{const a=agg[+r.dataset.k];r.onmousemove=e=>showTip(e,`<b>${a.n}</b><br>${fmt(a.m)} reuniões em ${fmt(a.d)} discagens`);r.onmouseleave=hideTip});
+}
+function rank(rows,L){
+ const out=LISTS.map((n,i)=>{const rr=rows.filter(r=>r[2]===i);const d=rr.reduce((s,r)=>s+r[4],0),m=rr.reduce((s,r)=>s+r[7],0);
+  let best=-1,bv=-1;for(let j=0;j<9;j++){const r2=rr.filter(r=>r[1]===j||r[1]===j+1);const dd=r2.reduce((s,r)=>s+r[4],0),mm=r2.reduce((s,r)=>s+r[7],0);const v=dd?mm/dd*100:0;if(v>bv){bv=v;best=j}}
+  return{n,i,d,m,v:d?m/d*100:0,best,bv}}).sort((a,b)=>b.v-a.v);
+ $('#ccRank').innerHTML=`<table><thead><tr><th>Lista</th><th>Discagens</th><th>Reuniões</th><th>Por 100</th><th>Melhor faixa</th></tr></thead><tbody>${out.map(o=>`<tr${L>=0&&L!==o.i?' style="opacity:.45"':''}><td>${o.n}</td><td>${fmt(o.d)}</td><td>${fmt(o.m)}</td><td>${fmt(o.v,2)}</td><td>${HOURS[o.best]}h–${HOURS[o.best]+2}h (${fmt(o.bv,2)})</td></tr>`).join('')}</tbody></table>`;
+}
+ccRender();
+
+// ---------- Caso 2: simulador ----------
+const ids=['Size','Hist','Days','Cols','Runs'];
+const gb=v=>v>=1024?fmt(v/1024,1)+' TB':fmt(v)+' GB';
+function calc(){
+ const [size,hist,days,cols,runs]=ids.map(k=>+$('#i'+k).value);
+ $('#oSize').textContent=gb(size);$('#oHist').textContent=hist+' meses';$('#oDays').textContent=days+(days>1?' dias':' dia');$('#oCols').textContent=cols+'%';$('#oRuns').textContent=runs+'x';
+ const histDays=hist*30.4,month=runs*30;
+ const before=size*month,after=size*Math.min(1,days/histDays)*(cols/100)*month;
+ $('#bBefore').style.width='100%';$('#bAfter').style.width=Math.max(.6,after/before*100)+'%';
+ $('#tBefore').textContent=gb(before)+' lidos por mês';$('#tAfter').textContent=gb(after)+' lidos por mês';
+ $('#tCut').textContent='−'+fmt((1-after/before)*100,1)+'%';
+}
+ids.forEach(k=>$('#i'+k).addEventListener('input',calc));calc();
+
+// ---------- Caso 3: Bitcoin (lê o CSV real) ----------
+fetch('btc.csv').then(r=>r.text()).then(txt=>{
+ const rows=txt.trim().split('\n').slice(1).map(l=>l.split(',')).filter(c=>c[4]&&c[4]!=='null').map(c=>({d:c[0],o:+c[1],h:+c[2],l:+c[3],c:+c[4],v:+c[6]}));
+ // semanal (último fechamento de cada semana, domingo)
+ const wk=[];let peak=0;
+ rows.forEach((r,i)=>{const dt=new Date(r.d+'T00:00:00Z');const nx=rows[i+1]?new Date(rows[i+1].d+'T00:00:00Z'):null;if(!nx||dt.getUTCDay()===0||nx.getUTCDay()<dt.getUTCDay()){peak=Math.max(peak,r.c);wk.push({x:r.d,y:r.c,dd:(r.c/peak-1)*100})}});
+ // mensal
+ const months=[];let cur=null;rows.forEach(r=>{const k=r.d.slice(0,7);if(!cur||cur.k!==k){cur={k,first:r.o,last:r.c};months.push(cur)}else cur.last=r.c});
+ months.forEach((m,i)=>{m.ret=i?(m.last/months[i-1].last-1)*100:(m.last/m.first-1)*100;m.partial=i===0||i===months.length-1});
+ // anual
+ const years={};rows.forEach(r=>{const y=r.d.slice(0,4);(years[y]=years[y]||[]).push(r)});
+ const yrs=Object.entries(years).map(([y,a])=>{let pk=0,dd=0;a.forEach(r=>{pk=Math.max(pk,r.c);dd=Math.min(dd,r.c/pk-1)});return{y,open:a[0].o,close:a[a.length-1].c,ret:(a[a.length-1].c/a[0].o-1)*100,high:Math.max(...a.map(r=>r.h)),low:Math.min(...a.map(r=>r.l)),vol:a.reduce((s,r)=>s+r.v,0),dd:dd*100}});
+ let ath=rows[0],pk2=0,mdd=0,mddD='';rows.forEach(r=>{if(r.h>ath.h)ath=r;pk2=Math.max(pk2,r.c);const d=r.c/pk2-1;if(d<mdd){mdd=d;mddD=r.d}});
+ const full=months.filter(m=>!m.partial);const best=full.reduce((a,b)=>b.ret>a.ret?b:a),worst=full.reduce((a,b)=>b.ret<a.ret?b:a);
+ const MN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+ const br=d=>d.split('-').reverse().join('/');const mLab=k=>MN[+k.slice(5,7)-1]+'/'+k.slice(0,4);
+ $('#btcKpis').innerHTML=[
+  ['Período',`${br(rows[0].d).slice(3)} a ${br(rows.at(-1).d).slice(3)}`,`<small>${fmt(rows.length)} dias de dados</small>`],
+  ['Primeiro → último fechamento',`${usd(rows[0].c)} → ${usd(rows.at(-1).c)}`,`<small>${fmt(rows.at(-1).c/rows[0].c,0)}× no período</small>`],
+  ['Máxima da série',usd(ath.h),`<small>em ${br(ath.d)}</small>`],
+  ['Maior queda desde o topo',pct(mdd*100),`<small>fundo em ${br(mddD)}</small>`],
+  ['Melhor e pior mês',`${pct(best.ret)} / ${pct(worst.ret)}`,`<small>${mLab(best.k)} e ${mLab(worst.k)}</small>`]
+ ].map(([a,b,c])=>`<div class="kpi"><span>${a}</span><div class="num" style="font-size:clamp(19px,2vw,24px)">${b}</div>${c}</div>`).join('');
+ const xl=[];wk.forEach((p,i)=>{if(p.x.slice(5,7)<='01'&&p.x.slice(8)<= '07'&&(i===0||wk[i-1].x.slice(0,4)!==p.x.slice(0,4)))xl.push([i,p.x.slice(0,4)])});
+ const marks=[{x:'2016-07-09',label:'Halving 2016'},{x:'2020-05-11',label:'Halving 2020'},{x:'2024-04-19',label:'2024'}];
+ let scale='log';
+ const drawPrice=()=>lineChart($('#btcPrice'),wk,{h:300,log:scale==='log',yMin:scale==='log'?150:0,yFmt:v=>v>=1000?'$'+fmt(v/1000)+' mil':'$'+fmt(v),xLab:xl,marks,tipF:p=>`<b>Semana de ${br(p.x)}</b><br>Fechamento: ${usd(p.y)}<br>Abaixo do topo: ${pct(p.dd)}`});
+ segs('#btcScale',v=>{scale=v;drawPrice()});drawPrice();
+ window.__btcDraw=()=>{drawPrice();drawRest()};
+ const drawRest=()=>{
+ lineChart($('#btcDD'),wk.map(p=>({x:p.x,y:p.dd})),{h:180,area:true,yMin:-90,yFmt:v=>fmt(v)+'%',xLab:xl,tipF:p=>`<b>${br(p.x)}</b><br>${pct(p.y)} abaixo do topo`});
+ // heatmap mensal
+ const YRS=[...new Set(months.map(m=>m.k.slice(0,4)))];const W=cw0('#btcHeat'),lab=44,top=20,ch=26,cw=(W-lab)/12,H=top+ch*YRS.length+2;
+ let s=svgEl(W,H);MN.forEach((m,j)=>{s+=`<text x="${lab+j*cw+cw/2}" y="13" text-anchor="middle">${m}</text>`});
+ YRS.forEach((y,i)=>{s+=`<text x="${lab-8}" y="${top+i*ch+17}" text-anchor="end" style="fill:var(--ink)">${y}</text>`});
+ months.forEach((m,k)=>{const i=YRS.indexOf(m.k.slice(0,4)),j=+m.k.slice(5,7)-1;const strong=Math.abs(m.ret)>=25;s+=`<rect class="mc" data-k="${k}" x="${lab+j*cw+1}" y="${top+i*ch+1}" width="${cw-2}" height="${ch-2}" rx="4" fill="${divColor(m.ret,40)}"/><text x="${lab+j*cw+cw/2}" y="${top+i*ch+17}" text-anchor="middle" font-size="10.5" style="pointer-events:none;fill:${strong?'#fff':'var(--ink)'}">${fmt(m.ret,0)}${m.partial?'*':''}</text>`});
+ s+='</svg>';const hm=$('#btcHeat');hm.innerHTML=s;
+ hm.querySelectorAll('.mc').forEach(r=>{const m=months[+r.dataset.k];r.onmousemove=e=>showTip(e,`<b>${mLab(m.k)}</b>${m.partial?' (mês incompleto)':''}<br>Retorno: ${pct(m.ret)}<br>Fechamento: ${usd(m.last)}`);r.onmouseleave=hideTip});
+ };drawRest();
+ $('#divRamp').style.background=`linear-gradient(90deg,${[-40,-20,0,20,40].map(v=>divColor(v,40)).join(',')})`;
+ $('#btcYears').innerHTML=`<table><thead><tr><th>Ano</th><th>Abertura</th><th>Fechamento</th><th>Variação</th><th>Máxima</th><th>Mínima</th><th>Maior queda no ano</th><th>Volume (US$ bi)</th></tr></thead><tbody>${yrs.map(y=>`<tr><td>${y.y}</td><td>${usd(y.open)}</td><td>${usd(y.close)}</td><td class="${y.ret>=0?'pos':'neg'}">${y.ret>=0?'+':''}${pct(y.ret)}</td><td>${usd(y.high)}</td><td>${usd(y.low)}</td><td>${pct(y.dd)}</td><td>${fmt(y.vol/1e9)}</td></tr>`).join('')}</tbody></table>`;
+}).catch(()=>{$('#btcKpis').innerHTML='<p class="note">Não foi possível carregar os dados do Bitcoin.</p>'});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ccRender()});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ccRender();window.__btcDraw&&window.__btcDraw()},150)});
+}
+</script>
+</body>
+</html>
